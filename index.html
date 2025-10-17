@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Password Generator</title>
+    <!-- 引入Font Awesome图标库 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Password Generator</h1>
+        
+        <!-- 密码显示与复制区域 -->
+        <div class="password-container">
+            <input type="text" id="password" readonly placeholder="Generated Password">
+            <button id="copy-btn" title="Copy Password">
+                <i class="far fa-copy"></i>
+            </button>
+        </div>
+
+        <!-- 密码设置选项区域 -->
+        <div class="settings-container">
+            <!-- 密码长度设置 -->
+            <div class="setting">
+                <label for="length">Password Length: <span id="length-value">12</span></label>
+                <input type="range" id="length" min="4" max="20" value="12">
+            </div>
+
+            <!-- 字符类型选择（复选框） -->
+            <div class="setting checkbox-group">
+                <label>
+                    <input type="checkbox" id="uppercase" checked> Include Uppercase Letters
+                </label>
+            </div>
+            <div class="setting checkbox-group">
+                <label>
+                    <input type="checkbox" id="lowercase" checked> Include Lowercase Letters
+                </label>
+            </div>
+            <div class="setting checkbox-group">
+                <label>
+                    <input type="checkbox" id="numbers" checked> Include Numbers
+                </label>
+            </div>
+            <div class="setting checkbox-group">
+                <label>
+                    <input type="checkbox" id="symbols"> Include Symbols
+                </label>
+            </div>
+
+            <!-- 密码强度显示区域 -->
+            <div class="strength-container">
+                <label id="strength-label">Strength: Weak</label>
+                <div class="strength-meter">
+                    <div class="strength-bar" style="width: 30%; background-color: #fc8181;"></div>
+                </div>
+            </div>
+
+            <!-- 生成密码按钮 -->
+            <button id="generate-btn">Generate Password</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
